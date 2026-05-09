@@ -1,11 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>To-Do List Life Dashboard</title>
 </head>
+
 <body>
-    
+
+  <!-- ── TOP BAR ─────────────────────────────────── -->
+  <header>
+    <div class="dashboard-title">📋 To-Do List Life Dashboard</div>
+    <div class="topbar_controls">
+      <button id="btn-settings" class="icon-btn" title="Settings">⚙️</button>
+      <button id="btn-theme"    class="icon-btn" title="Toggle dark / light mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- ── SETTINGS MODAL ────────────────────────────── -->
+  <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-box">
+      <h2 id="settings-title">⚙️ Settings</h2>
+
+      <label class="setting-label" for="input-username">Your Name</label>
+      <input id="input-username" type="text" class="setting-input" placeholder="e.g. Ezra" />
+
+      <label class="setting-label" for="input-pomodoro">Pomodoro Duration (minutes)</label>
+      <input id="input-pomodoro" type="number" class="setting-input" min="1" max="120" value="25" />
+
+      <div class="modal-actions">
+        <button id="btn-save-settings" class="btn-primary">Save</button>
+        <button id="btn-close-settings" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ───────────────────────────────── -->
+  <main class="dashboard-grid">
+
+    <!-- 1. GREETING ──────────────────────────────── -->
+    <section class="card greeting-card" aria-label="Greeting">
+      <p id="greeting-text" class="greeting-text">Good morning!</p>
+      <p id="datetime-text" class="datetime-text"></p>
+    </section>
+
+    <!-- 2. FOCUS TIMER ───────────────────────────── -->
+    <section class="card timer-card" aria-label="Focus Timer">
+      <h2 class="card-title">Focus Timer</h2>
+      <div id="timer-display" class="timer-display" aria-live="polite">25:00</div>
+      <div class="timer-controls">
+        <button id="btn-start"  class="btn-primary">▶ Start</button>
+        <button id="btn-stop"   class="btn-secondary">⏸ Stop</button>
+        <button id="btn-reset"  class="btn-secondary">↺ Reset</button>
+      </div>
+    </section>
+
+    <!-- 3. TO-DO LIST ────────────────────────────── -->
+    <section class="card todo-card" aria-label="To-Do List">
+      <h2 class="card-title">✅ To-Do List</h2>
+
+      <div class="todo-input-row">
+        <input id="todo-input" type="text" class="setting-input" placeholder="Add a new task…" aria-label="New task" />
+        <button id="btn-add-todo" class="btn-primary">Add</button>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-label="Task list"></ul>
+    </section>
+
+    <!-- 4. QUICK LINKS ───────────────────────────── -->
+    <section class="card links-card" aria-label="Quick Links">
+      <h2 class="card-title">🔗 Quick Links</h2>
+
+      <div class="todo-input-row">
+        <input id="link-name-input"  type="text" class="setting-input" placeholder="Label (e.g. YouTube)" aria-label="Link label" />
+        <input id="link-url-input"   type="url"  class="setting-input" placeholder="https://…"            aria-label="Link URL" />
+        <button id="btn-add-link" class="btn-primary">Add</button>
+      </div>
+
+      <div id="links-container" class="links-container"></div>
+    </section>
+
+    <!-- 5. MOTIVATION ───────────────────────────── -->
+    <section class="card motivation-card" aria-label="Motivation">
+      <p class="motivation-quote">
+        "The impossible thing in this world is something that has not been started."
+      </p>
+    </section>
+
+  </main>
+
+  <!-- ── EDIT TASK MODAL ───────────────────────────── -->
+  <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+    <div class="modal-box">
+      <h2 id="edit-title">✏️ Edit Task</h2>
+      <input id="edit-input" type="text" class="setting-input" />
+      <div class="modal-actions">
+        <button id="btn-save-edit"   class="btn-primary">Save</button>
+        <button id="btn-cancel-edit" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

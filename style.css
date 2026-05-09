@@ -1,0 +1,471 @@
+/* ═══════════════════════════════════════════
+   LIGHT MODE
+   ═══════════════════════════════════════════ */
+
+:root {
+    /* Backgrounds */
+    --bg: #f5eee6;
+    --surface: #fffaf5;
+    --surface-alt: #ede0d4;
+
+    /* Borders */
+    --border: #d6c2b2;
+
+    /* Text */
+    --text: #3e2723;
+    --text-muted: #7b6a58;
+
+    /* Accent */
+    --accent: #8b5e3c;
+    --accent-dark: #6f472b;
+
+    /* Danger */
+    --danger: #c0392b;
+    --danger-dark: #962d22;
+
+    /* Completed Task */
+    --done-bg: #dbc1ac;
+    --done-text: #4e342e;
+
+    /* Effects */
+    --shadow: 0 4px 14px rgba(62, 39, 35, 0.12);
+
+    /* Global */
+    --radius: 14px;
+    --transition: .2s ease;
+}
+
+
+/* ═══════════════════════════════════════════
+   DARK MODE
+   ═══════════════════════════════════════════ */
+
+[data-theme="dark"] {
+    /* Backgrounds */
+    --bg: #1b1410;
+    --surface: #2a211b;
+    --surface-alt: #3a2d24;
+
+    /* Borders */
+    --border: #4b3a2f;
+
+    /* Text */
+    --text: #f5e9dc;
+    --text-muted: #c7b7a3;
+
+    /* Accent */
+    --accent: #c08b5c;
+    --accent-dark: #a06d44;
+
+    /* Danger */
+    --danger: #e57373;
+    --danger-dark: #d9534f;
+
+    /* Completed Task */
+    --done-bg: #5d4037;
+    --done-text: #ffe0c2;
+
+    /* Effects */
+    --shadow: 0 4px 18px rgba(0, 0, 0, .45);
+
+    /* Global */
+    --radius: 14px;
+    --transition: .2s ease;
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background var(--transition), color var(--transition);
+}
+
+/* ═══════════════════════════════════════════
+   HEADER
+   ═══════════════════════════════════════════ */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.dashboard-title {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+.topbar_controls {
+    display: flex;
+    gap: 8px;
+}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════ */
+
+.icon-btn {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background var(--transition), transform .1s;
+    color: var(--text);
+}
+
+.icon-btn:hover { background: var(--border); transform: scale(1.08); }
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), transform .1s;
+    white-space: nowrap;
+}
+
+.btn-primary:hover { background: var(--accent-dark); transform: scale(1.03); }
+
+.btn-secondary {
+    background: var(--surface-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), transform .1s;
+    white-space: nowrap;
+}
+
+.btn-secondary:hover { background: var(--border); transform: scale(1.03); }
+
+.btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: .8rem;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.btn-danger:hover { background: var(--danger); color: #fff; }
+
+/* ═══════════════════════════════════════════
+   DASHBOARD GRID
+   ═══════════════════════════════════════════ */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "greeting  timer"
+        "todo      links"
+        "motivation motivation";
+    gap: 20px;
+    padding: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════
+   CARDS
+   ═══════════════════════════════════════════ */
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--accent);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.greeting-card  { grid-area: greeting; }
+.timer-card     { grid-area: timer; }
+.todo-card      { grid-area: todo; }
+.links-card     { grid-area: links; }
+.motivation-card{ grid-area: motivation; }
+
+/* ═══════════════════════════════════════════
+   GREETING
+   ═══════════════════════════════════════════ */
+
+.greeting-text {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.datetime-text {
+    font-size: .95rem;
+    color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════════
+   TIMER
+   ═══════════════════════════════════════════ */
+
+.timer-display {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin: 12px 0 20px;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ═══════════════════════════════════════════
+   TO-DO LIST
+   ═══════════════════════════════════════════ */
+
+.todo-input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.todo-input-row .setting-input { flex: 1; min-width: 0; }
+
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.todo-list::-webkit-scrollbar { width: 5px; }
+.todo-list::-webkit-scrollbar-track { background: transparent; }
+.todo-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    transition: background var(--transition);
+}
+
+.todo-item.done {
+    background: var(--done-bg);
+    border-color: transparent;
+}
+
+.todo-item.done .todo-text {
+    text-decoration: line-through;
+    color: var(--done-text);
+    opacity: .75;
+}
+
+.todo-checkbox {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo-text {
+    flex: 1;
+    font-size: .92rem;
+    word-break: break-word;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   QUICK LINKS
+   ═══════════════════════════════════════════ */
+
+.links-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.link-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: .85rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: background var(--transition), transform .1s;
+}
+
+.link-chip:hover { background: var(--border); transform: scale(1.04); }
+
+.link-chip-delete {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: .8rem;
+    line-height: 1;
+    padding: 0 2px;
+    transition: color var(--transition);
+}
+
+.link-chip-delete:hover { color: var(--danger); }
+
+/* ═══════════════════════════════════════════
+   MOTIVATION
+   ═══════════════════════════════════════════ */
+
+.motivation-card {
+    text-align: center;
+    padding: 28px 32px;
+}
+
+.motivation-quote {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════
+   INPUTS
+   ═══════════════════════════════════════════ */
+
+.setting-input {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: .9rem;
+    color: var(--text);
+    width: 100%;
+    transition: border-color var(--transition), background var(--transition);
+    outline: none;
+}
+
+.setting-input:focus { border-color: var(--accent); }
+
+/* ═══════════════════════════════════════════
+   MODALS
+   ═══════════════════════════════════════════ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    backdrop-filter: blur(3px);
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    width: min(420px, 92vw);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-box h2 { font-size: 1.15rem; color: var(--accent); }
+
+.setting-label {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: -8px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 680px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "greeting"
+            "timer"
+            "todo"
+            "links"
+            "motivation";
+        padding: 14px;
+        gap: 14px;
+    }
+
+    .timer-display { font-size: 2.6rem; }
+    .greeting-text { font-size: 1.3rem; }
+}
